@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dosimetria — O teatro coreografado dos dois autores | CUBE Inteligência Política</title>
+<meta name="description" content="Lula recusa promulgar a lei que Moraes ajudou a moldar. Análise CUBE — Diária 5 de maio de 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg-primary:#0A1628; --bg-secondary:#131e35; --bg-tertiary:#1a2845;
+    --accent:#FF6B35; --accent-light:#FF8A00; --accent-deep:#C24A1F;
+    --champagne:#E8B86D; --gold:#D4A574;
+    --wine:#991B1B; --wine-light:#DC2626;
+    --steel:#2563EB; --steel-deep:#1E3A8A;
+    --br-green:#009C3B; --br-yellow:#FFDF00; --br-blue:#002776;
+    --us-red:#B22234; --us-blue:#3C3B6E;
+    --text-primary:#F5F0E5; --text-muted:#94a3b8; --border:#2C3E5C;
+    --success:#10B981; --warning:#F59E0B;
+    --moraes:#7C3AED; --moraes-deep:#5B21B6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Sora',sans-serif;background:var(--bg-primary);color:var(--text-primary);line-height:1.6;overflow-x:hidden}
+
+  /* Reading-progress bar */
+  .progress-bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--champagne),var(--accent),var(--accent-deep));z-index:9999;transition:width .15s ease}
+
+  /* Floating-nav */
+  .float-nav{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:100;display:flex;flex-direction:column;gap:14px}
+  .float-nav .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.18);border:1.5px solid rgba(255,255,255,0.25);cursor:pointer;position:relative;transition:all .3s ease}
+  .float-nav .dot:hover{background:var(--champagne);transform:scale(1.3)}
+  .float-nav .dot.active{background:var(--accent);border-color:var(--accent-light);transform:scale(1.4);box-shadow:0 0 12px rgba(255,107,53,.6)}
+  .float-nav .tip{position:absolute;right:22px;top:50%;transform:translateY(-50%);background:var(--bg-secondary);border:1px solid var(--border);padding:5px 10px;border-radius:4px;font-size:.72rem;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s}
+  .float-nav .dot:hover .tip{opacity:1}
+  @media (max-width:900px){.float-nav{display:none}}
+
+  /* Cover */
+  .cover{min-height:100vh;display:grid;grid-template-columns:1fr 1.05fr;position:relative;overflow:hidden;background:radial-gradient(circle at 20% 80%, rgba(220,38,38,.08), transparent 50%), radial-gradient(circle at 80% 20%, rgba(124,58,237,.10), transparent 55%), var(--bg-primary)}
+  .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 70%,var(--bg-primary) 100%);pointer-events:none}
+  .cover-art{position:relative;display:flex}
+  .cover-art .half{flex:1;position:relative;overflow:hidden;border-right:1px solid rgba(255,255,255,0.05)}
+  .cover-art .half:last-child{border-right:none}
+  .cover-art .half img{width:100%;height:100%;object-fit:cover;object-position:center 18%;filter:grayscale(82%) contrast(1.08) brightness(.85)}
+  .cover-art .half.lula::after{content:"";position:absolute;inset:0;background:rgba(220,38,38,.32);mix-blend-mode:overlay}
+  .cover-art .half.moraes::after{content:"";position:absolute;inset:0;background:rgba(124,58,237,.30);mix-blend-mode:overlay}
+  .cover-art .badge{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);background:rgba(10,22,40,.78);border:1px solid var(--champagne);padding:8px 18px;border-radius:50px;font-size:.7rem;letter-spacing:.18em;color:var(--champagne);text-transform:uppercase;backdrop-filter:blur(6px);font-weight:600;z-index:5}
+  .cover-art .badge::before{content:"●";display:inline-block;width:8px;height:8px;border-radius:50%;color:var(--success);margin-right:8px;animation:pulseLive 1.6s ease-in-out infinite}
+  @keyframes pulseLive{0%,100%{opacity:1}50%{opacity:.4}}
+
+  .cover-info{display:flex;flex-direction:column;justify-content:center;padding:80px 70px;position:relative;z-index:2}
+  .edition-badge{display:inline-flex;align-items:center;gap:10px;font-size:.7rem;color:var(--accent-light);letter-spacing:.22em;text-transform:uppercase;margin-bottom:30px;font-weight:600}
+  .edition-badge::before{content:"";display:inline-block;width:30px;height:1.5px;background:var(--accent)}
+  .cover h1{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(2.8rem,5.2vw,4.6rem);line-height:.98;letter-spacing:-.025em;margin-bottom:24px;background:linear-gradient(135deg,var(--text-primary) 30%,var(--champagne) 65%,var(--accent-light));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .cover h1 em{font-style:italic;font-weight:500;color:var(--champagne);background:none;-webkit-text-fill-color:var(--champagne)}
+  .cover-sub{font-size:1.15rem;color:var(--text-muted);max-width:560px;line-height:1.55;margin-bottom:48px;font-weight:400}
+  .cover-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 30px;max-width:480px;border-top:1px solid var(--border);padding-top:28px}
+  .cover-meta .item{display:flex;flex-direction:column;gap:2px}
+  .cover-meta .label{font-size:.65rem;letter-spacing:.18em;color:var(--text-muted);text-transform:uppercase;font-weight:600}
+  .cover-meta .val{font-size:.95rem;color:var(--text-primary);font-weight:600}
+  @media (max-width:1024px){.cover{grid-template-columns:1fr}.cover-art{height:360px}.cover-info{padding:50px 30px}}
+
+  /* Sections */
+  section{padding:90px 60px;max-width:1240px;margin:0 auto;opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+  section.visible{opacity:1;transform:translateY(0)}
+  @media (max-width:768px){section{padding:60px 24px}}
+  .section-tag{display:inline-flex;align-items:center;gap:10px;font-size:.7rem;color:var(--champagne);letter-spacing:.2em;text-transform:uppercase;margin-bottom:18px;font-weight:600}
+  .section-tag::before{content:"";width:24px;height:1.5px;background:var(--champagne)}
+  .section-title{font-family:'Fraunces',serif;font-size:clamp(1.9rem,3.4vw,2.8rem);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin-bottom:18px;max-width:880px}
+  .section-title em{font-style:italic;font-weight:500;color:var(--champagne)}
+  .section-lede{font-size:1.05rem;color:var(--text-muted);max-width:780px;line-height:1.6;margin-bottom:50px}
+
+  /* Protagonists gallery */
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+  .actor-card{background:var(--bg-secondary);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all .4s ease;position:relative}
+  .actor-card:hover{transform:translateY(-6px);border-color:var(--champagne);box-shadow:0 14px 40px rgba(0,0,0,.4)}
+  .actor-card .photo-wrap{aspect-ratio:1/1.18;position:relative;overflow:hidden}
+  .actor-card .photo-wrap img{width:100%;height:100%;object-fit:cover;object-position:center 25%;filter:grayscale(75%) contrast(1.05) brightness(.9);transition:filter .6s ease,transform .6s ease}
+  .actor-card:hover .photo-wrap img{filter:grayscale(40%) contrast(1.08) brightness(.95);transform:scale(1.04)}
+  .actor-card .photo-wrap::after{content:"";position:absolute;inset:0;mix-blend-mode:overlay}
+  .actor-card.lula .photo-wrap::after{background:rgba(220,38,38,.30)}
+  .actor-card.moraes .photo-wrap::after{background:rgba(124,58,237,.32)}
+  .actor-card.alcolumbre .photo-wrap::after{background:rgba(232,184,109,.22)}
+  .actor-card.flavio .photo-wrap::after{background:rgba(245,158,11,.26)}
+  .actor-card.alessandro .photo-wrap::after{background:rgba(148,163,184,.28)}
+  .actor-card .info{padding:18px 18px 22px}
+  .actor-card .name{font-family:'Fraunces',serif;font-size:1.25rem;font-weight:800;letter-spacing:-.01em;margin-bottom:4px}
+  .actor-card .role{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px}
+  .actor-card .pos{font-size:.85rem;color:var(--text-primary);line-height:1.45}
+  .actor-card .pill{display:inline-block;margin-top:10px;font-size:.66rem;letter-spacing:.12em;padding:3px 10px;border-radius:50px;text-transform:uppercase;font-weight:600}
+  .pill.protagonista{background:rgba(232,184,109,.15);color:var(--champagne);border:1px solid rgba(232,184,109,.4)}
+  .pill.coautor{background:rgba(124,58,237,.18);color:#A78BFA;border:1px solid rgba(124,58,237,.45)}
+  .pill.assina{background:rgba(245,158,11,.18);color:var(--warning);border:1px solid rgba(245,158,11,.45)}
+  .pill.testemunha{background:rgba(148,163,184,.15);color:var(--text-muted);border:1px solid rgba(148,163,184,.35)}
+  .pill.beneficiario{background:rgba(220,38,38,.16);color:#F87171;border:1px solid rgba(220,38,38,.4)}
+  .photo-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:5rem;font-weight:900;color:rgba(232,184,109,.25);background:linear-gradient(135deg,var(--bg-tertiary),var(--bg-secondary))}
+
+  /* KPI grid */
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin-top:10px}
+  .kpi{background:var(--bg-secondary);border:1px solid var(--border);border-radius:12px;padding:24px 22px;position:relative;overflow:hidden}
+  .kpi::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--champagne));transform:scaleX(0);transform-origin:left;transition:transform .8s ease}
+  .kpi.visible::before{transform:scaleX(1)}
+  .kpi .label{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px;font-weight:600}
+  .kpi .val{font-family:'Fraunces',serif;font-size:2rem;font-weight:900;line-height:1;letter-spacing:-.02em;color:var(--champagne);margin-bottom:6px}
+  .kpi .val em{font-style:italic;font-weight:500;color:var(--text-primary)}
+  .kpi .ctx{font-size:.78rem;color:var(--text-muted);line-height:1.4}
+
+  /* Body content */
+  .body{max-width:820px;margin:0 auto}
+  .body p{font-size:1.05rem;color:var(--text-primary);margin-bottom:22px;line-height:1.72}
+  .body p strong{color:var(--champagne);font-weight:700}
+
+  /* Mapa mental SVG */
+  .mindmap{display:block;width:100%;max-width:980px;margin:30px auto;height:auto}
+  .mindmap text{font-family:'Sora',sans-serif;fill:var(--text-primary)}
+  .mindmap .core{font-family:'Fraunces',serif;font-weight:900;font-size:18px;fill:var(--champagne)}
+  .mindmap .branch-label{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+  .mindmap .branch-detail{font-size:11px;fill:var(--text-muted)}
+
+  /* Radar chart */
+  .chart-wrap{background:var(--bg-secondary);border:1px solid var(--border);border-radius:14px;padding:32px;margin-top:20px}
+  .chart-wrap canvas{max-height:440px}
+  .chart-legend{display:flex;justify-content:center;gap:30px;margin-top:18px;flex-wrap:wrap}
+  .chart-legend .item{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--text-muted)}
+  .chart-legend .swatch{width:14px;height:14px;border-radius:3px}
+
+  /* Triangle of forces */
+  .triangle{position:relative;max-width:720px;margin:40px auto;aspect-ratio:1.2/1}
+  .triangle .node{position:absolute;width:160px;text-align:center;z-index:3}
+  .triangle .node img{width:108px;height:108px;border-radius:50%;object-fit:cover;object-position:center 25%;border:3px solid var(--border);filter:grayscale(60%) contrast(1.05) brightness(.92)}
+  .triangle .node .lbl{margin-top:10px;font-family:'Fraunces',serif;font-size:1.05rem;font-weight:800;color:var(--text-primary)}
+  .triangle .node .role{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);margin-top:3px}
+  .triangle .node.lula{top:0;left:50%;transform:translateX(-50%)}
+  .triangle .node.lula img{border-color:var(--wine-light)}
+  .triangle .node.moraes{bottom:6%;left:0}
+  .triangle .node.moraes img{border-color:var(--moraes)}
+  .triangle .node.alcolumbre{bottom:6%;right:0}
+  .triangle .node.alcolumbre img{border-color:var(--champagne)}
+  .triangle svg.connector{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+  .triangle svg .vec{stroke-width:1.8;fill:none;stroke-dasharray:7 5;opacity:.55}
+  .vec-label{position:absolute;font-family:'Sora',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:var(--bg-primary);padding:4px 10px;border-radius:4px;border:1px solid var(--border);z-index:2;white-space:nowrap}
+  .vec-label.left{top:46%;left:18%;color:#A78BFA;border-color:rgba(124,58,237,.4)}
+  .vec-label.right{top:46%;right:18%;color:var(--champagne);border-color:rgba(232,184,109,.4)}
+  .vec-label.bottom{bottom:30%;left:50%;transform:translateX(-50%);color:var(--text-muted)}
+  @media (max-width:640px){
+    .triangle{aspect-ratio:1/1.05;max-width:340px}
+    .triangle .node{width:130px}
+    .triangle .node img{width:88px;height:88px}
+    .vec-label{font-size:.58rem;padding:3px 7px;letter-spacing:.1em}
+  }
+
+  /* Timeline */
+  .timeline{position:relative;max-width:760px;margin:0 auto;padding-left:30px}
+  .timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--moraes) 0%,var(--moraes) 25%,var(--wine-light) 35%,var(--wine-light) 55%,var(--success) 65%,var(--steel) 75%,var(--text-muted) 100%)}
+  .timeline-item{position:relative;padding:0 0 32px 30px}
+  .timeline-item::before{content:"";position:absolute;left:-30px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--bg-primary);border:3px solid var(--text-muted)}
+  .timeline-item.past::before{border-color:var(--moraes);background:var(--moraes-deep)}
+  .timeline-item.gatilho::before{border-color:var(--wine-light);background:var(--wine)}
+  .timeline-item.now::before{border-color:var(--success);background:var(--success);animation:pulseGreen 2s ease-in-out infinite}
+  .timeline-item.future::before{border-color:var(--steel);background:transparent}
+  @keyframes pulseGreen{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.6)}50%{box-shadow:0 0 0 12px rgba(16,185,129,0)}}
+  .timeline-item .date{font-family:'Sora',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--champagne);margin-bottom:6px}
+  .timeline-item.past .date{color:#A78BFA}
+  .timeline-item.gatilho .date{color:var(--wine-light)}
+  .timeline-item.now .date{color:var(--success)}
+  .timeline-item.future .date{color:var(--steel)}
+  .timeline-item .head{font-family:'Fraunces',serif;font-size:1.18rem;font-weight:800;line-height:1.2;margin-bottom:6px;color:var(--text-primary)}
+  .timeline-item .desc{font-size:.92rem;color:var(--text-muted);line-height:1.55}
+
+  /* Sacada CUBE */
+  .sacada{background:linear-gradient(135deg,rgba(232,184,109,.08),rgba(255,107,53,.06));border:1px solid var(--champagne);border-radius:16px;padding:60px 50px;margin:30px auto;max-width:880px;position:relative;overflow:hidden}
+  .sacada::before{content:'"';position:absolute;top:-30px;left:24px;font-family:'Fraunces',serif;font-size:14rem;color:var(--champagne);opacity:.18;line-height:.8;font-weight:900}
+  .sacada::after{content:'"';position:absolute;bottom:-90px;right:30px;font-family:'Fraunces',serif;font-size:14rem;color:var(--champagne);opacity:.18;line-height:.8;font-weight:900}
+  .sacada .tag{display:inline-block;font-family:'Sora',sans-serif;font-size:.7rem;letter-spacing:.22em;color:var(--accent-light);text-transform:uppercase;margin-bottom:18px;font-weight:700}
+  .sacada h3{font-family:'Fraunces',serif;font-size:clamp(1.4rem,2.4vw,1.95rem);font-weight:800;line-height:1.25;letter-spacing:-.015em;margin-bottom:18px;position:relative;z-index:2}
+  .sacada h3 em{font-style:italic;color:var(--champagne)}
+  .sacada p{font-size:1rem;color:var(--text-primary);line-height:1.7;position:relative;z-index:2;margin-bottom:14px}
+  .sacada p strong{color:var(--champagne)}
+
+  /* Cenários */
+  .scenarios{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin-top:30px}
+  .scenario{background:var(--bg-secondary);border:1px solid var(--border);border-radius:14px;padding:26px 24px;position:relative;transition:all .4s ease}
+  .scenario:hover{border-color:var(--champagne);transform:translateY(-4px)}
+  .scenario .prob{display:inline-flex;align-items:center;gap:8px;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:5px 12px;border-radius:50px;margin-bottom:14px}
+  .scenario .prob.alta{background:rgba(220,38,38,.18);color:#F87171;border:1px solid rgba(220,38,38,.42)}
+  .scenario .prob.media{background:rgba(245,158,11,.18);color:var(--warning);border:1px solid rgba(245,158,11,.42)}
+  .scenario .prob.baixa{background:rgba(148,163,184,.15);color:var(--text-muted);border:1px solid rgba(148,163,184,.35)}
+  .scenario h4{font-family:'Fraunces',serif;font-size:1.18rem;font-weight:800;line-height:1.25;margin-bottom:10px}
+  .scenario .body-txt{font-size:.92rem;color:var(--text-muted);line-height:1.55;margin-bottom:14px}
+  .scenario .impact{font-size:.78rem;color:var(--champagne);font-weight:600;letter-spacing:.06em;border-top:1px solid var(--border);padding-top:12px}
+
+  /* Heat-grid de exposição */
+  .heatgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:24px}
+  .heatcell{background:var(--bg-secondary);border:1px solid var(--border);border-radius:10px;padding:18px 16px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
+  .heatcell::after{content:"";position:absolute;top:0;left:0;right:0;height:3px}
+  .heatcell.perda-alta::after{background:var(--wine-light)}
+  .heatcell.perda-media::after{background:var(--warning)}
+  .heatcell.neutro::after{background:var(--text-muted)}
+  .heatcell.ganho::after{background:var(--success)}
+  .heatcell .name{font-family:'Fraunces',serif;font-weight:800;font-size:1rem;color:var(--text-primary)}
+  .heatcell .tag{font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700}
+  .heatcell.perda-alta .tag{color:#F87171}
+  .heatcell.perda-media .tag{color:var(--warning)}
+  .heatcell.neutro .tag{color:var(--text-muted)}
+  .heatcell.ganho .tag{color:var(--success)}
+  .heatcell .why{font-size:.8rem;color:var(--text-muted);line-height:1.45}
+
+  /* Monitorar list */
+  .watch-list{counter-reset:wl;list-style:none;display:grid;gap:14px;margin-top:24px}
+  .watch-list li{counter-increment:wl;background:var(--bg-secondary);border:1px solid var(--border);border-radius:10px;padding:20px 24px 20px 60px;position:relative;transition:all .3s ease}
+  .watch-list li:hover{border-color:var(--champagne);transform:translateX(4px)}
+  .watch-list li::before{content:counter(wl,decimal-leading-zero);position:absolute;left:18px;top:18px;font-family:'Fraunces',serif;font-size:1.4rem;font-weight:900;color:var(--champagne);opacity:.65}
+  .watch-list li strong{color:var(--text-primary);display:block;font-size:1rem;margin-bottom:4px;font-family:'Fraunces',serif}
+  .watch-list li span{font-size:.88rem;color:var(--text-muted);line-height:1.5}
+
+  /* Sources */
+  .sources{display:grid;grid-template-columns:1fr 1fr;gap:32px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:14px;padding:36px 36px}
+  .sources h4{font-family:'Fraunces',serif;font-size:1.08rem;font-weight:800;color:var(--champagne);margin-bottom:14px}
+  .sources ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .sources li{font-size:.84rem;color:var(--text-muted);line-height:1.5}
+  .sources li a{color:var(--text-primary);text-decoration:none;border-bottom:1px solid transparent;transition:all .25s}
+  .sources li a:hover{color:var(--champagne);border-bottom-color:var(--champagne)}
+  @media (max-width:700px){.sources{grid-template-columns:1fr;padding:26px 24px}}
+
+  /* Footer */
+  footer{background:var(--bg-secondary);border-top:1px solid var(--border);padding:46px 60px 32px;margin-top:80px}
+  .footer-row{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px}
+  .footer-brand{display:flex;align-items:center;gap:14px;font-family:'Fraunces',serif;font-size:1.18rem;font-weight:800;color:var(--champagne);letter-spacing:-.01em}
+  .footer-brand .flags{display:flex;gap:6px}
+  .footer-brand svg{width:24px;height:18px}
+  .footer-link{font-size:.88rem}
+  .footer-link a{color:var(--accent-light);text-decoration:none;border-bottom:1px solid transparent;transition:.25s;font-weight:600}
+  .footer-link a:hover{color:var(--champagne);border-bottom-color:var(--champagne)}
+  .footer-meta{font-size:.78rem;color:var(--text-muted);margin-top:14px;text-align:center}
+
+  /* Disclaimer descartado */
+  .disclaimer{max-width:880px;margin:50px auto 0;background:rgba(148,163,184,.06);border:1px dashed var(--border);border-radius:10px;padding:22px 26px}
+  .disclaimer .h{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text-muted);font-weight:700;margin-bottom:8px}
+  .disclaimer p{font-size:.85rem;color:var(--text-muted);line-height:1.55}
+  .disclaimer p strong{color:var(--text-primary)}
+</style>
+</head>
+<body>
+
+<!-- SVG symbols inline (bandeiras) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="flag-br" viewBox="0 0 30 21">
+      <rect width="30" height="21" fill="#009C3B"/>
+      <polygon points="15,2 28,10.5 15,19 2,10.5" fill="#FFDF00"/>
+      <circle cx="15" cy="10.5" r="4" fill="#002776"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<nav class="float-nav" aria-label="Navegação">
+  <div class="dot" data-target="cover"><span class="tip">Capa</span></div>
+  <div class="dot" data-target="protagonistas"><span class="tip">Protagonistas</span></div>
+  <div class="dot" data-target="kpis"><span class="tip">Painel</span></div>
+  <div class="dot" data-target="contexto"><span class="tip">Contexto</span></div>
+  <div class="dot" data-target="mapa-mental"><span class="tip">Mapa mental</span></div>
+  <div class="dot" data-target="pressoes"><span class="tip">Pressões</span></div>
+  <div class="dot" data-target="forcas"><span class="tip">Mapa de forças</span></div>
+  <div class="dot" data-target="timeline"><span class="tip">Linha do tempo</span></div>
+  <div class="dot" data-target="sacada"><span class="tip">Sacada CUBE</span></div>
+  <div class="dot" data-target="cenarios"><span class="tip">Cenários</span></div>
+  <div class="dot" data-target="exposicao"><span class="tip">Exposição</span></div>
+  <div class="dot" data-target="monitorar"><span class="tip">Monitorar</span></div>
+  <div class="dot" data-target="fontes"><span class="tip">Fontes</span></div>
+</nav>
+
+<!-- COVER -->
+<header class="cover" id="cover">
+  <div class="cover-art">
+    <div class="half lula">
+      <img src="assets/lula.jpg" alt="Lula" onerror="this.outerHTML='&lt;div class=&quot;photo-fallback&quot;&gt;L&lt;/div&gt;'">
+    </div>
+    <div class="half moraes">
+      <img src="assets/moraes.jpg" alt="Alexandre de Moraes" onerror="this.outerHTML='&lt;div class=&quot;photo-fallback&quot;&gt;M&lt;/div&gt;'">
+    </div>
+    <div class="badge">Diária ao vivo · 5 mai 2026</div>
+  </div>
+  <div class="cover-info">
+    <div class="edition-badge">Newsroom CUBE · Edição n.º 03/05</div>
+    <h1>Os dois autores fingem que <em>não se conhecem</em></h1>
+    <p class="cover-sub">Lula recusa promulgar a Lei da Dosimetria. Moraes recusa aplicá-la à primeira ré. Em dezembro, no Senado, o ministro do STF participou da costura do texto. O choque institucional verdadeiro aconteceu em silêncio — e a vitimização que o Planalto tenta extrair do desfecho ainda não está rendendo no placar eleitoral.</p>
+    <div class="cover-meta">
+      <div class="item"><span class="label">Data</span><span class="val">5 de maio de 2026</span></div>
+      <div class="item"><span class="label">Formato</span><span class="val">Diária CUBE</span></div>
+      <div class="item"><span class="label">Leitura</span><span class="val">9 min</span></div>
+      <div class="item"><span class="label">Audiência</span><span class="val">Inteligência política</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- PROTAGONISTAS -->
+<section id="protagonistas">
+  <div class="section-tag">Os Protagonistas</div>
+  <h2 class="section-title">Quem está em cena — e o <em>papel</em> de cada um</h2>
+  <p class="section-lede">Cinco atores explicam toda a peça. Dois deles atuam coordenados sem admitir; dois carregam o ônus do gesto formal; um foi o senador que, em dezembro, contou em audiência pública o que ninguém queria ouvir.</p>
+
+  <div class="gallery">
+    <div class="actor-card lula">
+      <div class="photo-wrap"><img src="assets/lula.jpg" alt="Lula" onerror="this.outerHTML='&lt;div class=&quot;photo-fallback&quot;&gt;L&lt;/div&gt;'"></div>
+      <div class="info">
+        <div class="name">Luiz Inácio Lula da Silva</div>
+        <div class="role">Presidente da República · PT</div>
+        <div class="pos">Recusa promulgar a lei e terceiriza o ato a Alcolumbre. Aposta em vitimização contra "Congresso de extrema-direita".</div>
+        <span class="pill protagonista">Protagonista A</span>
+      </div>
+    </div>
+    <div class="actor-card moraes">
+      <div class="photo-wrap"><img src="assets/moraes.jpg" alt="Alexandre de Moraes" onerror="this.outerHTML='&lt;div class=&quot;photo-fallback&quot;&gt;M&lt;/div&gt;'"></div>
+      <div class="info">
+        <div class="name">Alexandre de Moraes</div>
+        <div class="role">Ministro do STF · relator inquérito 8/1</div>
+        <div class="pos">Em dez/2025, atuou nos bastidores do Senado sugerindo trechos do texto. Em 04/05, rejeitou aplicar a lei à primeira ré por "não estar em vigor".</div>
+        <span class="pill coautor">Co-arquiteto silencioso</span>
+      </div>
+    </div>
+    <div class="actor-card alcolumbre">
+      <div class="photo-wrap"><img src="assets/alcolumbre.jpg" alt="Davi Alcolumbre" onerror="this.outerHTML='&lt;div class=&quot;photo-fallback&quot;&gt;A&lt;/div&gt;'"></div>
+      <div class="info">
+        <div class="name">Davi Alcolumbre</div>
+        <div class="role">Presidente do Senado · União Brasil-AP</div>
+        <div class="pos">Conduziu a derrubada e excluiu trechos conflitantes com a Lei Antifacção. Deve assinar a promulgação até 8/5 — herda o ato que era de Lula.</div>
+        <span class="pill assina">Quem promulga</span>
+      </div>
+    </div>
+    <div class="actor-card flavio">
+      <div class="photo-wrap"><img src="assets/flavio.jpg" alt="Flávio Bolsonaro" onerror="this.outerHTML='&lt;div class=&quot;photo-fallback&quot;&gt;F&lt;/div&gt;'"></div>
+      <div class="info">
+        <div class="name">Flávio Bolsonaro</div>
+        <div class="role">Senador RJ · PL · pré-candidato 2026</div>
+        <div class="pos">Celebrou a derrubada como "presente de aniversário" em 30/4. Mercado o precifica em ~45% no Polymarket. Silêncio + agenda é a tática racional agora.</div>
+        <span class="pill beneficiario">Beneficiário direto</span>
+      </div>
+    </div>
+    <div class="actor-card alessandro">
+      <div class="photo-wrap"><img src="assets/alessandro_vieira.jpg" alt="Alessandro Vieira" onerror="this.outerHTML='&lt;div class=&quot;photo-fallback&quot;&gt;V&lt;/div&gt;'"></div>
+      <div class="info">
+        <div class="name">Alessandro Vieira</div>
+        <div class="role">Senador SE · MDB</div>
+        <div class="pos">Em 17/12/2025, na CCJ do Senado, denunciou: Moraes está "interagindo com senadores e deputados, sugerindo inclusive texto" da Dosimetria.</div>
+        <span class="pill testemunha">Testemunha pública</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KPIs -->
+<section id="kpis">
+  <div class="section-tag">Painel de Indicadores</div>
+  <h2 class="section-title">O placar, o relógio e o <em>termômetro</em></h2>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="label">Câmara · derrubada</div><div class="val">318 <em>×</em> 144</div><div class="ctx">Mínimo: 257. Maioria absoluta confortável.</div></div>
+    <div class="kpi"><div class="label">Senado · derrubada</div><div class="val">49 <em>×</em> 24</div><div class="ctx">Mínimo: 41. Sessão presidida por Alcolumbre.</div></div>
+    <div class="kpi"><div class="label">Prazo Art. 66 §7</div><div class="val">48<em>h</em></div><div class="ctx">Início: 4/5 19h18. Vence: 6/5 19h18.</div></div>
+    <div class="kpi"><div class="label">Polymarket pós-30/04</div><div class="val">45<em>%</em></div><div class="ctx">Flávio à frente; Lula em ~38%.</div></div>
+    <div class="kpi"><div class="label">Aprovação Lula (RTBD)</div><div class="val">42<em>×</em>52</div><div class="ctx">Coleta 2-4/mai, primeira pós-derrubada.</div></div>
+  </div>
+</section>
+
+<!-- CONTEXTO -->
+<section id="contexto">
+  <div class="section-tag">O que aconteceu</div>
+  <h2 class="section-title">Em <em>uma semana</em>, o conflito virou cerimônia</h2>
+  <div class="body">
+    <p>Em <strong>30 de abril</strong>, o Congresso derrubou o veto integral que Lula havia imposto, em ato no aniversário de três anos do 8/1, ao chamado PL da Dosimetria. Placar amplo: 318 × 144 na Câmara, 49 × 24 no Senado. Antes da votação, Davi Alcolumbre declarou prejudiciais os trechos que conflitavam com a Lei Antifacção sancionada em março — escolha técnica que reduziu o atrito jurídico imediato.</p>
+    <p>Em <strong>4 de maio às 19h18</strong>, a Casa Civil recebeu a comunicação formal. Disparou-se o relógio constitucional: 48h para o Presidente promulgar (Art. 66 §7º). Lula decidiu, segundo auxiliares, "não colocar a digital" na lei. A partir do vencimento — 6 de maio às 19h18 — a competência migra para o Presidente do Senado. Alcolumbre deve assinar a promulgação até <strong>8 de maio</strong>.</p>
+    <p>No mesmo dia 4, em decisão monocrática, <strong>Alexandre de Moraes rejeitou</strong> o pedido da defesa de Débora Rodrigues dos Santos ("Débora do Batom", condenada a 14 anos pelo 8/1) para aplicar a nova dosimetria. Argumento literal: <em>"não tendo ocorrido, até o momento, nem a promulgação, tampouco a publicação do diploma normativo, que, portanto, não está em vigor"</em>. PT, via Pedro Uczai e Lindbergh Farias, anunciou ADI no STF.</p>
+  </div>
+</section>
+
+<!-- MAPA MENTAL -->
+<section id="mapa-mental">
+  <div class="section-tag">Mapa Mental</div>
+  <h2 class="section-title">Os cinco fios <em>do mesmo nó</em></h2>
+  <p class="section-lede">A não-promulgação não é evento isolado. É o ponto de cruzamento entre cinco linhas que vinham caminhando em separado desde dezembro.</p>
+
+  <svg class="mindmap" viewBox="0 0 980 540" xmlns="http://www.w3.org/2000/svg">
+    <!-- Linhas -->
+    <g stroke="#94a3b8" stroke-width="1.4" fill="none" opacity="0.45">
+      <path d="M 490 270 Q 280 150 130 105"/>
+      <path d="M 490 270 Q 800 140 880 100"/>
+      <path d="M 490 270 Q 770 380 880 440"/>
+      <path d="M 490 270 Q 250 400 130 460"/>
+      <path d="M 490 270 Q 490 130 490 70"/>
+    </g>
+    <!-- Núcleo -->
+    <circle cx="490" cy="270" r="78" fill="#1a2845" stroke="#E8B86D" stroke-width="2"/>
+    <text x="490" y="262" text-anchor="middle" class="core">A NÃO-</text>
+    <text x="490" y="286" text-anchor="middle" class="core">PROMULGAÇÃO</text>
+    <!-- Ramo 1: Bastidores Moraes (topo esquerda) -->
+    <rect x="20" y="60" width="220" height="78" rx="10" fill="#131e35" stroke="#7C3AED" stroke-width="1.4"/>
+    <text x="36" y="85" class="branch-label" fill="#A78BFA">DEZ/2025 — Bastidores</text>
+    <text x="36" y="105" class="branch-detail">Moraes "sugerindo texto"</text>
+    <text x="36" y="121" class="branch-detail">no Senado (Vieira/Cappelli).</text>
+    <!-- Ramo 2: Vitimização Lula (topo direita) -->
+    <rect x="770" y="60" width="200" height="78" rx="10" fill="#131e35" stroke="#DC2626" stroke-width="1.4"/>
+    <text x="786" y="85" class="branch-label" fill="#F87171">VITIMIZAÇÃO LULA</text>
+    <text x="786" y="105" class="branch-detail">"Congresso de</text>
+    <text x="786" y="121" class="branch-detail">extrema-direita"</text>
+    <!-- Ramo 3: Mercado eleitoral (direita baixo) -->
+    <rect x="770" y="400" width="200" height="78" rx="10" fill="#131e35" stroke="#FF6B35" stroke-width="1.4"/>
+    <text x="786" y="425" class="branch-label" fill="#FFA07A">MERCADO ELEITORAL</text>
+    <text x="786" y="445" class="branch-detail">Polymarket Flávio 45%</text>
+    <text x="786" y="461" class="branch-detail">× Lula 38% (04/5)</text>
+    <!-- Ramo 4: STF/ADI (esquerda baixo) -->
+    <rect x="20" y="420" width="220" height="78" rx="10" fill="#131e35" stroke="#E8B86D" stroke-width="1.4"/>
+    <text x="36" y="445" class="branch-label" fill="#E8B86D">ADI DO PT</text>
+    <text x="36" y="465" class="branch-detail">Petição contra a lei</text>
+    <text x="36" y="481" class="branch-detail">cujo texto Moraes ajudou.</text>
+    <!-- Ramo 5: Réus / aplicação (topo) -->
+    <rect x="380" y="0" width="220" height="62" rx="10" fill="#131e35" stroke="#F59E0B" stroke-width="1.4"/>
+    <text x="396" y="22" class="branch-label" fill="#FCD34D">DÉBORA DO BATOM</text>
+    <text x="396" y="42" class="branch-detail">Moraes nega aplicar:</text>
+    <text x="396" y="56" class="branch-detail">"lei não está em vigor".</text>
+  </svg>
+</section>
+
+<!-- PRESSÕES — RADAR -->
+<section id="pressoes">
+  <div class="section-tag">Pressões em Jogo</div>
+  <h2 class="section-title">Quem está sob <em>qual</em> tipo de pressão</h2>
+  <p class="section-lede">Cinco eixos comparam Lula, Moraes e Flávio. Quanto maior o valor, maior a pressão sobre o ator naquele eixo.</p>
+
+  <div class="chart-wrap">
+    <canvas id="radarChart"></canvas>
+    <div class="chart-legend">
+      <div class="item"><span class="swatch" style="background:#DC2626"></span>Lula</div>
+      <div class="item"><span class="swatch" style="background:#7C3AED"></span>Moraes</div>
+      <div class="item"><span class="swatch" style="background:#F59E0B"></span>Flávio</div>
+    </div>
+  </div>
+</section>
+
+<!-- MAPA DE FORÇAS -->
+<section id="forcas">
+  <div class="section-tag">Mapa de Forças</div>
+  <h2 class="section-title">O triângulo <em>institucional</em></h2>
+  <p class="section-lede">Três vértices, três relações. Lula e Moraes coordenam-se sem se assumir. Lula e Alcolumbre operam num pacto pragmático: Lula transfere ônus, Alcolumbre recebe protagonismo. Moraes e Alcolumbre carregam o paradoxo de aplicar uma lei que ambos ajudaram a moldar.</p>
+
+  <div class="triangle">
+    <svg class="connector" viewBox="0 0 720 600" preserveAspectRatio="xMidYMid meet">
+      <line class="vec" x1="360" y1="80" x2="100" y2="500" stroke="#7C3AED"/>
+      <line class="vec" x1="360" y1="80" x2="620" y2="500" stroke="#E8B86D"/>
+      <line class="vec" x1="100" y1="500" x2="620" y2="500" stroke="#94a3b8"/>
+    </svg>
+    <span class="vec-label left">Coordenação tácita</span>
+    <span class="vec-label right">Transferência de ônus</span>
+    <span class="vec-label bottom">Aplicação compartilhada</span>
+    <div class="node lula">
+      <img src="assets/lula.jpg" alt="Lula" onerror="this.outerHTML='&lt;div class=&quot;photo-fallback&quot;&gt;L&lt;/div&gt;'">
+      <div class="lbl">Lula</div>
+      <div class="role">Recusa promulgar</div>
+    </div>
+    <div class="node moraes">
+      <img src="assets/moraes.jpg" alt="Moraes" onerror="this.outerHTML='&lt;div class=&quot;photo-fallback&quot;&gt;M&lt;/div&gt;'">
+      <div class="lbl">Moraes</div>
+      <div class="role">Recusa aplicar</div>
+    </div>
+    <div class="node alcolumbre">
+      <img src="assets/alcolumbre.jpg" alt="Alcolumbre" onerror="this.outerHTML='&lt;div class=&quot;photo-fallback&quot;&gt;A&lt;/div&gt;'">
+      <div class="lbl">Alcolumbre</div>
+      <div class="role">Promulga em 8/5</div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="section-tag">Linha do Tempo</div>
+  <h2 class="section-title">De dezembro a quinta-feira que vem — o <em>roteiro</em> em sete cenas</h2>
+
+  <div class="timeline">
+    <div class="timeline-item past">
+      <div class="date">11 dez 2025</div>
+      <div class="head">Coluna Cappelli (Metrópoles): Moraes pede ajustes no texto</div>
+      <div class="desc">"Moraes pediu que o texto não tenha cara de anistia" — interlocutores do colunista, conversa anterior à votação na CCJ.</div>
+    </div>
+    <div class="timeline-item past">
+      <div class="date">17 dez 2025</div>
+      <div class="head">Alessandro Vieira denuncia em audiência da CCJ</div>
+      <div class="desc">"Moraes está se entendendo no direito de interagir com senadores e deputados, sugerindo inclusive texto." Acusa "grande acordo" do governo com parte da oposição e o ministro.</div>
+    </div>
+    <div class="timeline-item gatilho">
+      <div class="date">8 jan 2026</div>
+      <div class="head">Lula veta integralmente em ato simbólico</div>
+      <div class="desc">No aniversário de 3 anos do 8/1, veto presidencial integral ao PL da Dosimetria. Discurso "em defesa da democracia" no Planalto.</div>
+    </div>
+    <div class="timeline-item gatilho">
+      <div class="date">30 abr 2026</div>
+      <div class="head">Congresso derruba o veto</div>
+      <div class="desc">Câmara 318×144, Senado 49×24. Alcolumbre exclui trechos em conflito com a Lei Antifacção. Flávio celebra como "presente de aniversário".</div>
+    </div>
+    <div class="timeline-item now">
+      <div class="date">4 mai 2026 · HOJE-1</div>
+      <div class="head">Casa Civil recebe comunicação · Moraes nega Débora do Batom</div>
+      <div class="desc">19h18 abre o prazo de 48h. No mesmo dia, Moraes rejeita aplicar a nova dosimetria à condenada de 14 anos pelo 8/1: "lei não está em vigor".</div>
+    </div>
+    <div class="timeline-item future">
+      <div class="date">6 mai 2026</div>
+      <div class="head">Vence prazo presidencial</div>
+      <div class="desc">19h18. Se Lula não promulgar (cenário mais provável), competência migra para Alcolumbre.</div>
+    </div>
+    <div class="timeline-item future">
+      <div class="date">8 mai 2026</div>
+      <div class="head">Alcolumbre promulga (esperado)</div>
+      <div class="desc">Lei entra em vigor sem assinatura presidencial — gesto simbólico inédito desde a Lei Aldir Blanc 2 (2022, Bolsonaro).</div>
+    </div>
+  </div>
+</section>
+
+<!-- SACADA CUBE -->
+<section id="sacada">
+  <div class="sacada">
+    <div class="tag">A Sacada CUBE</div>
+    <h3>A não-promulgação é <em>teatro coreografado</em> entre os dois autores intelectuais do impasse — e ambos sabem disso.</h3>
+    <p>Em <strong>dezembro de 2025</strong>, Moraes atuou nos bastidores do Senado, sugerindo trechos e participando do acordo que produziu a lei (denúncia pública de Alessandro Vieira na CCJ; coluna de Paulo Cappelli; o ministro não negou). Em <strong>maio de 2026</strong>, o mesmo Moraes recusa aplicar a lei à primeira ré, sob fundamento técnico de não-vigência. Lula, por sua vez, recusa promulgar a lei que sabe ter sido moldada com a participação do ministro com quem mantém canal aberto — terceirizando o ato a Alcolumbre.</p>
+    <p>O <strong>choque institucional verdadeiro aconteceu no <em>non-event</em> de dezembro</strong>: o STF escolheu cooperar com o texto em vez de derrubá-lo. O que se vê em maio é encenação para a plateia eleitoral.</p>
+    <p>Mas o teatro <strong>não está rendendo</strong> o que o roteirista esperava. A primeira medição pós-30/04 (RTBD) mantém Lula em <strong>42% × 52%</strong>, idêntica ao quadro pré-derrubada (Quaest 9–13/abr, 43% × 52%). No mesmo dia em que a Casa Civil recebeu a comunicação formal, o Polymarket precificava <strong>Flávio em 45% × Lula 38%</strong>. Quem está pagando o custo, por enquanto, é o roteirista.</p>
+  </div>
+</section>
+
+<!-- CENÁRIOS -->
+<section id="cenarios">
+  <div class="section-tag">Cenários Pós-Promulgação</div>
+  <h2 class="section-title">Três caminhos a partir do <em>8 de maio</em></h2>
+
+  <div class="scenarios">
+    <div class="scenario">
+      <span class="prob alta">Alta probabilidade</span>
+      <h4>Promulgação por Alcolumbre + ADI do PT em rito normal</h4>
+      <div class="body-txt">Alcolumbre assina 8/5, lei entra em vigor. PT protocola ADI cobrando inconstitucionalidade material; sorteio de relator define ritmo (provável: ministro fora do núcleo do inquérito 8/1). Defesa de Bolsonaro pai pede redução técnica.</div>
+      <div class="impact">Impacto: vitimização de Lula segue sem virar ativo eleitoral</div>
+    </div>
+    <div class="scenario">
+      <span class="prob media">Probabilidade média</span>
+      <h4>ADI do PT cai com Moraes</h4>
+      <div class="body-txt">Sorteio aleatório direciona ao ministro que ajudou a moldar o texto. Cenário politicamente devastador para a moldura "STF acima da política". Pressão por declinação ou por suspeição. PT sai do gesto-narrativa para passivo institucional.</div>
+      <div class="impact">Impacto: o teatro vira farsa pública. STF perde aura.</div>
+    </div>
+    <div class="scenario">
+      <span class="prob baixa">Probabilidade baixa</span>
+      <h4>Lula promulga em cima do prazo + reposiciona narrativa</h4>
+      <div class="body-txt">Recuo tático: Lula assina dentro das 48h e migra discurso para "regulação da extrema-direita digital" como nova frente. Custo: queima a narrativa de "Congresso inimigo do povo" mas reduz dependência de Alcolumbre nas próximas pautas (IR, eleitoral, regulação cripto).</div>
+      <div class="impact">Impacto: alívio com o Centrão, perda com a militância</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPOSIÇÃO -->
+<section id="exposicao">
+  <div class="section-tag">Mapa de Exposição</div>
+  <h2 class="section-title">Quem <em>perde</em>, quem <em>ganha</em>, quem segue neutro</h2>
+  <p class="section-lede">Leitura CUBE com horizonte de 30 dias. Cenários eleitorais pós-derrubada do veto, ainda sujeitos a confirmação na primeira pesquisa robusta pós-promulgação.</p>
+
+  <div class="heatgrid">
+    <div class="heatcell perda-alta">
+      <div class="tag">Perda alta</div>
+      <div class="name">Lula</div>
+      <div class="why">Gastou capital institucional sem reverter o quadro eleitoral. Aprovação 42×52 mesmo após o gatilho.</div>
+    </div>
+    <div class="heatcell perda-media">
+      <div class="tag">Perda média</div>
+      <div class="name">Moraes</div>
+      <div class="why">Exposto à dissonância "co-arquiteto vs. juiz". ADI pode cair com ele; discussão pública sobre suspeição cresce.</div>
+    </div>
+    <div class="heatcell perda-media">
+      <div class="tag">Perda média</div>
+      <div class="name">PT</div>
+      <div class="why">ADI tem precedente contra (Art. 5º XL: lei penal mais benéfica retroage). Vai entregar petição ao homem que ajudou a redigi-la.</div>
+    </div>
+    <div class="heatcell neutro">
+      <div class="tag">Neutro</div>
+      <div class="name">Alcolumbre</div>
+      <div class="why">Herda o ato sem custo eleitoral relevante no AP. Ganha protagonismo sem aderir à anistia.</div>
+    </div>
+    <div class="heatcell neutro">
+      <div class="tag">Neutro</div>
+      <div class="name">Tarcísio</div>
+      <div class="why">Silêncio público; não usou a Dosimetria. Mercado paralelo Polymarket: ~1%. Sem deslocamento mensurável.</div>
+    </div>
+    <div class="heatcell ganho">
+      <div class="tag">Ganho leve</div>
+      <div class="name">Flávio</div>
+      <div class="why">Mercado precifica em ~45%. Pai recebe redução de pena (~24% est.) sem custo direto à candidatura. Silêncio + agenda é tática racional.</div>
+    </div>
+    <div class="heatcell ganho">
+      <div class="tag">Ganho institucional</div>
+      <div class="name">Centrão (PP/União)</div>
+      <div class="why">Demonstra coesão (318 votos), entrega à base bolsonarista, sem custo na pauta econômica.</div>
+    </div>
+    <div class="heatcell perda-alta">
+      <div class="tag">Perda alta</div>
+      <div class="name">Narrativa "STF acima da política"</div>
+      <div class="why">Denúncia de dez/2025 nunca foi formalmente respondida. ADI pendente reforça questionamento estrutural.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MONITORAR -->
+<section id="monitorar">
+  <div class="section-tag">O Que Monitorar</div>
+  <h2 class="section-title">Seis sinais nas <em>próximas 72h–10 dias</em></h2>
+
+  <ol class="watch-list">
+    <li><strong>6/5 19h18 — Vencimento do prazo de Lula</strong><span>Modo da recusa muda o teatro: explícita (carta, declaração assinada) aprofunda o vitimismo; inerte preserva ambiguidade e transfere ônus inteiro a Alcolumbre.</span></li>
+    <li><strong>8/5 — Promulgação por Alcolumbre</strong><span>Discurso curto e técnico (cenário-base, sinaliza neutralidade) ou aproveitamento político do ato (sinal de aproximação Centrão–PL).</span></li>
+    <li><strong>1ª rodada AtlasIntel/Datafolha pós-promulgação</strong><span>Primeiro termômetro genuinamente posterior ao gatilho. A tese "vitimização não rendeu" só vira fato se a próxima rodada confirmar Flávio segurando a frente no Polymarket E Lula sem reação no 2T.</span></li>
+    <li><strong>Sorteio do relator da ADI do PT</strong><span>Se cair com Moraes (probabilidade técnica baixa), o teatro vira farsa pública. Se cair com Gilmar, Cármen ou Fachin, o ritmo de julgamento muda.</span></li>
+    <li><strong>Pedido de redução de pena de Bolsonaro pai</strong><span>Quem assina a petição é leitura: defesa técnica (Paulo Bueno/Celso Vilardi) é cenário-base; entrada de Eduardo Bolsonaro no holofote sinaliza uso internacional do ato e abre ruído na linha "silêncio Flávio".</span></li>
+    <li><strong>Reação diária do Polymarket</strong><span>Atualização contínua. Se Flávio cair abaixo de 40% nas próximas 72h, é sinal de que a leitura "vitimização não cola" foi prematura. Se subir acima de 48%, a precificação como favorito se consolida.</span></li>
+  </ol>
+
+  <div class="disclaimer">
+    <div class="h">Transparência editorial CUBE</div>
+    <p>Esta diária descartou, após fact-check, a tese de que <strong>Tarcísio seria o ganhador silencioso da Dosimetria</strong>. As odds Polymarket Tarcísio 21→26% / Flávio 14→9% são de <strong>10 de dezembro de 2025</strong> (após Flávio anunciar pré-candidatura), não de pós-derrubada do veto. Em 4 de maio de 2026, Tarcísio aparece em mercado paralelo com ~1%; o quadro atual é Flávio favorito numérico. Documento publicado refletindo apenas teses sustentadas por fontes verificáveis nas janelas temporais corretas.</p>
+  </div>
+</section>
+
+<!-- FONTES -->
+<section id="fontes">
+  <div class="section-tag">Fontes</div>
+  <h2 class="section-title">Onde checar — e <em>quando</em></h2>
+
+  <div class="sources">
+    <div>
+      <h4>Fato e cronologia</h4>
+      <ul>
+        <li><a href="https://www12.senado.leg.br/noticias/materias/2026/04/30/congresso-derruba-veto-e-possibilita-reducao-de-penas-pelo-8-de-janeiro" target="_blank">Senado Notícias — Congresso derruba veto (30/04/2026)</a></li>
+        <li><a href="https://www.cnnbrasil.com.br/politica/congresso-comunica-planalto-e-lula-tem-ate-quarta-para-promulgar-dosimetria/" target="_blank">CNN Brasil — Lula tem até 6/5 para promulgar</a></li>
+        <li><a href="https://agenciabrasil.ebc.com.br/justica/noticia/2026-05/moraes-rejeita-revisar-pena-de-debora-do-batom-condenada-pelo-81" target="_blank">Agência Brasil — Moraes nega Débora do Batom (04/05/2026)</a></li>
+        <li><a href="https://www.poder360.com.br/poder-congresso/saiba-como-votou-cada-congressista-na-derrubada-do-veto-a-dosimetria/" target="_blank">Poder360 — Voto a voto da derrubada</a></li>
+        <li><a href="https://www.metropoles.com/colunas/paulo-cappelli/o-pedido-de-moraes-antes-da-votacao-do-pl-que-reduz-penas-do-8-1" target="_blank">Paulo Cappelli (Metrópoles, 11/12/2025) — Moraes pede que texto "não tenha cara de anistia"</a></li>
+        <li><a href="https://www.brasil247.com/brasil/alessandro-vieira-acusa-moraes-e-governo-de-acordo-por-aprovacao-da-dosimetria" target="_blank">Brasil 247 — Vieira acusa Moraes na CCJ (17/12/2025)</a></li>
+        <li><a href="https://www.gazetadopovo.com.br/sem-rodeios/senador-acusa-moraes-de-articular-acordo-pela-dosimetria/" target="_blank">Gazeta do Povo (Sem Rodeios) — Senador acusa Moraes de articular acordo</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Pesquisas e mercado</h4>
+      <ul>
+        <li><a href="https://www.cnnbrasil.com.br/politica/quaest-governo-lula-e-desaprovado-por-52-aprovacao-e-de-43/" target="_blank">CNN/Quaest — Lula 43×52 (coleta 9–13/abr/26, BR-09285/2026)</a></li>
+        <li><a href="https://jornaldebrasilia.com.br/noticias/politica-e-poder/lula-e-desaprovado-por-52-aprovacao-e-de-42-mostra-pesquisa/" target="_blank">Jornal de Brasília — RTBD aprovação Lula 42×52 (2–4/mai/26, BR-03627/2026)</a></li>
+        <li><a href="https://www.infomoney.com.br/politica/atlasintel-lula-lidera-com-466-mas-flavio-encosta-com-397-no-1o-turno/" target="_blank">InfoMoney — AtlasIntel 22–27/abr (1T Lula 46,6 × Flávio 39,7)</a></li>
+        <li><a href="https://exame.com/brasil/atlasintel-flavio-bolsonaro-tem-478-e-lula-475/" target="_blank">Exame — AtlasIntel 2T (Flávio 47,8 × Lula 47,5, empate técnico)</a></li>
+        <li><a href="https://polymarket.com/event/brazil-presidential-election" target="_blank">Polymarket — Brazil Presidential Election (Flávio 45 × Lula 38, leitura 04/05/2026)</a></li>
+        <li><strong>Pesquisa interna CUBE:</strong> Nexus/BTG Pactual (TSE BR-01075/2026)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-row">
+    <div class="footer-brand">
+      <div class="flags"><svg><use href="#flag-br"/></svg></div>
+      CUBE Inteligência Política
+    </div>
+    <div class="footer-link"><a href="https://cubeinteligencia.com.br" target="_blank">www.cubeinteligencia.com.br</a></div>
+  </div>
+  <div class="footer-meta">Diária Newsroom CUBE · 5 de maio de 2026 · Análise técnico-neutra · Verificação cruzada concluída</div>
+</footer>
+
+<script>
+  // Reading-progress bar
+  const bar = document.getElementById('progressBar');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    bar.style.width = pct + '%';
+  });
+
+  // Section reveal + KPI animation
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('section').forEach(s => io.observe(s));
+  document.querySelectorAll('.kpi').forEach(k => io.observe(k));
+
+  // Floating-nav active dot + smooth scroll
+  const dots = document.querySelectorAll('.float-nav .dot');
+  dots.forEach(d => d.addEventListener('click', () => {
+    const t = document.getElementById(d.dataset.target);
+    if (t) t.scrollIntoView({behavior:'smooth', block:'start'});
+  }));
+  const navIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        dots.forEach(d => d.classList.toggle('active', d.dataset.target === e.target.id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px' });
+  ['cover','protagonistas','kpis','contexto','mapa-mental','pressoes','forcas','timeline','sacada','cenarios','exposicao','monitorar','fontes'].forEach(id => {
+    const el = document.getElementById(id); if (el) navIO.observe(el);
+  });
+
+  // Radar chart
+  const ctx = document.getElementById('radarChart');
+  if (ctx) {
+    new Chart(ctx, {
+      type: 'radar',
+      data: {
+        labels: ['Pressão eleitoral 2026', 'Custo institucional', 'Exposição midiática', 'Atrito com aliados', 'Pressão jurídica'],
+        datasets: [
+          { label: 'Lula', data: [9, 8, 7, 6, 4], backgroundColor: 'rgba(220,38,38,0.20)', borderColor: '#DC2626', borderWidth: 2, pointBackgroundColor: '#DC2626' },
+          { label: 'Moraes', data: [3, 9, 8, 5, 9], backgroundColor: 'rgba(124,58,237,0.20)', borderColor: '#7C3AED', borderWidth: 2, pointBackgroundColor: '#7C3AED' },
+          { label: 'Flávio', data: [7, 3, 5, 4, 2], backgroundColor: 'rgba(245,158,11,0.20)', borderColor: '#F59E0B', borderWidth: 2, pointBackgroundColor: '#F59E0B' }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          r: {
+            angleLines: { color: 'rgba(148,163,184,0.20)' },
+            grid: { color: 'rgba(148,163,184,0.18)' },
+            pointLabels: { color: '#F5F0E5', font: { family: 'Sora', size: 12, weight: '600' } },
+            ticks: { display: false, stepSize: 2 },
+            suggestedMin: 0, suggestedMax: 10
+          }
+        },
+        plugins: { legend: { display: false } }
+      }
+    });
+  }
+</script>
+</body>
+</html>
